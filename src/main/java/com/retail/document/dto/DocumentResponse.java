@@ -15,6 +15,8 @@ public class DocumentResponse {
     private String tenant;
     private String transactionTypeCode;
     private String mappingType;
+    private String outputFormat;
+    private String direction;
     private String version;
     private String status;
     private String contentType;

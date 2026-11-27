@@ -37,6 +37,8 @@ public class DocumentService {
                 .tenant(request.getTenant())
                 .transactionTypeCode(request.getTransactionTypeCode())
                 .mappingType(request.getMappingType())
+                .outputFormat(request.getOutputFormat())
+                .direction(request.getDirection())
                 .version(request.getVersion())
                 .status(request.getStatus() != null ? request.getStatus() : "Indexed")
                 .contentType(normalizeContentType(request.getContentType(), request.getName()))
@@ -55,6 +57,8 @@ public class DocumentService {
                 .tenant(saved.getTenant())
                 .transactionTypeCode(saved.getTransactionTypeCode())
                 .mappingType(saved.getMappingType())
+                .outputFormat(saved.getOutputFormat())
+                .direction(saved.getDirection())
                 .status(saved.getStatus())
                 .objectName(saved.getObjectName())
                 .timestamp(saved.getCreatedAt())
@@ -110,6 +114,8 @@ public class DocumentService {
                 .tenant(request.getTenant())
                 .transactionTypeCode(request.getTransactionTypeCode())
                 .mappingType(request.getMappingType())
+                .outputFormat(request.getOutputFormat())
+                .direction(request.getDirection())
                 .version(request.getVersion())
                 .status(request.getStatus() != null ? request.getStatus() : "Indexed")
                 .contentType(contentType)
@@ -129,6 +135,8 @@ public class DocumentService {
                 .tenant(saved.getTenant())
                 .transactionTypeCode(saved.getTransactionTypeCode())
                 .mappingType(saved.getMappingType())
+                .outputFormat(saved.getOutputFormat())
+                .direction(saved.getDirection())
                 .status(saved.getStatus())
                 .objectName(saved.getObjectName())
                 .timestamp(saved.getCreatedAt())
@@ -242,6 +250,8 @@ public class DocumentService {
         String updatedStatus = request.getStatus() != null ? request.getStatus() : existing.getStatus();
         String updatedContentType = normalizeContentType(request.getContentType(), updatedName);
         String updatedMappingType = request.getMappingType() != null ? request.getMappingType() : existing.getMappingType();
+        String updatedOutputFormat = request.getOutputFormat() != null ? request.getOutputFormat() : existing.getOutputFormat();
+        String updatedDirection = request.getDirection() != null ? request.getDirection() : existing.getDirection();
 
         String newObjectName = existing.getObjectName();
         if (existing.getObjectName() != null && !existing.getObjectName().isBlank()) {
@@ -261,6 +271,8 @@ public class DocumentService {
                 .tenant(updatedTenant)
                 .transactionTypeCode(request.getTransactionTypeCode() != null ? request.getTransactionTypeCode() : existing.getTransactionTypeCode())
                 .mappingType(updatedMappingType)
+                .outputFormat(updatedOutputFormat)
+                .direction(updatedDirection)
                 .version(updatedVersion)
                 .status(updatedStatus)
                 .contentType(updatedContentType)
@@ -280,6 +292,8 @@ public class DocumentService {
                 .tenant(saved.getTenant())
                 .transactionTypeCode(saved.getTransactionTypeCode())
                 .mappingType(saved.getMappingType())
+                .outputFormat(saved.getOutputFormat())
+                .direction(saved.getDirection())
                 .status(saved.getStatus())
                 .objectName(saved.getObjectName())
                 .timestamp(saved.getUpdatedAt())
@@ -316,6 +330,9 @@ public class DocumentService {
                 .documentType(existing.getType())
                 .tenant(existing.getTenant())
                 .transactionTypeCode(existing.getTransactionTypeCode())
+                .mappingType(existing.getMappingType())
+                .outputFormat(existing.getOutputFormat())
+                .direction(existing.getDirection())
                 .status(existing.getStatus())
                 .objectName(existing.getObjectName())
                 .timestamp(LocalDateTime.now())
@@ -351,6 +368,9 @@ public class DocumentService {
                 .type(resolvedType)
                 .tenant(record.getTenant())
                 .transactionTypeCode(record.getTransactionTypeCode())
+                .mappingType(record.getMappingType())
+                .outputFormat(record.getOutputFormat())
+                .direction(record.getDirection())
                 .version(record.getVersion())
                 .status(record.getStatus())
                 .contentType(record.getContentType())

@@ -38,6 +38,12 @@ public class DocumentRecord {
     @Column(name = "mapping_type")
     private String mappingType;
 
+    @Column(name = "output_format")
+    private String outputFormat;
+
+    @Column(name = "direction")
+    private String direction;
+
     @Column(name = "object_name")
     private String objectName;
 
